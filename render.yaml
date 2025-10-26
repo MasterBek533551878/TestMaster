@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: testmaster-api
+    env: python
+    rootDir: api
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: QUESTION_SOURCE
+        value: firestore
+      - key: FS_COLLECTION
+        value: banks
+      - key: FS_USERS_COLLECTION
+        value: users
+      - key: CORS_ORIGINS
+        # подставь фронтовый URL после деплоя веба
+        value: https://your-frontend.onrender.com
+      # Эти два задаются в Render как секреты/secret files:
+      # - key: OPENAI_API_KEY
+      #   sync: false
+      # - key: GOOGLE_APPLICATION_CREDENTIALS
+      #   value: /etc/secrets/gcp-key.json
+      #   sync: false
+
+  - type: web
+    name: testmaster-web
+    env: node
+    rootDir: web
+    buildCommand: "npm ci && npm run build"
+    startCommand: "npm run start"
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NEXT_PUBLIC_API_BASE
+        # подставь URL API после его деплоя
+        value: https://your-api.onrender.com

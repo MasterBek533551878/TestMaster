@@ -1,0 +1,17 @@
+﻿# venv
+.venv/
+api/.venv/
+
+# node
+node_modules/
+web/.next/
+web/.turbo/
+
+# secrets / локальные файлы
+.env
+gcp-key.json
+
+# IDE/OS
+.DS_Store
+.idea/
+.vscode/

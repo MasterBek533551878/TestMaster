@@ -1,0 +1,15 @@
+[project]
+name = "testmaster-api"
+version = "0.1.0"
+description = "TestMaster demo API"
+requires-python = ">=3.12"
+dependencies = [
+"fastapi>=0.115.0",
+"uvicorn>=0.30.0",
+"pydantic>=2.7.0",
+"python-dotenv>=1.0.1"
+]
+
+
+[tool.uvicorn]
+factory = true
